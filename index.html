@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>两款策略手游计费点对照</title>
+<title>sp、W3 与 ROK 各开服月每服创角与付费留存</title>
 <style>
-  :root { --bg:#f3f4f1; --ink:#1b231f; --sub:#6f7973; --faint:#c3c8c4; --line:#e6e8e4; --sp:#2b7a66; --sp-bg:#eaf3ef; --w3:#b07a2a; --w3-bg:#f8f1e6; }
+  :root { --bg:#f3f4f1; --ink:#1b231f; --sub:#6f7973; --faint:#c3c8c4; --line:#e6e8e4; --sp:#2b7a66; --sp-bg:#eaf3ef; --w3:#b07a2a; --w3-bg:#f8f1e6; --rk:#3d5f8f; --rk-bg:#ebf0f7; }
   * { box-sizing:border-box; }
   html, body { height:100%; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
@@ -43,92 +43,278 @@
   details { display:inline-block; text-align:left; max-width:1180px; }
   summary { cursor:pointer; text-align:center; }
   details p { margin:10px 0 0; line-height:1.9; }
+  details.fold > summary { list-style:none; cursor:pointer; }
+  details.fold > summary::-webkit-details-marker { display:none; }
+  details.fold > summary, details.fold > summary .sub { text-align:center; }
+  .foldtip { font-size:13px; font-weight:400; color:#888; }
+  details.fold[open] .foldtip { display:none; }
   h2 { font-size:20px; font-weight:600; margin:44px 0 4px; text-align:center; }
   .sub { font-size:14px; color:#38423c; margin:0 0 16px; text-align:center; }
   table.ret col.g { width:9%; } table.ret col.m { width:11%; } table.ret col.n { width:10%; }
   tbody tr.tot td { font-weight:700; border-top:1px solid var(--ink); background:#fbfbf9; }
   tbody tr.tot td.k { background:inherit; }
   tbody.sp tr.tot td.k { background:var(--sp-bg); } tbody.w3 tr.tot td.k { background:var(--w3-bg); }
-
-  col.pp { width:10%; } col.ty { width:12%; } col.nmc { width:24%; } col.rtc { width:15%; }
-  td.nm { text-align:left; padding:6px 10px 6px 28px; font-size:14px; line-height:1.75; }
-  td.rt { font-size:14px; line-height:1.75; padding:6px 0; }
-  td.rt.s .hi { color:var(--sp); font-weight:700; } td.rt.w .hi { color:var(--w3); font-weight:700; }
-  td.nm:nth-child(n) { } tr td.nm + td.rt + td.nm, tr td.na.s + td { border-left:1px solid var(--line); }
-  td.pp { border-right:1px solid var(--line); vertical-align:middle; }
-  td.pp .pv { font-size:20px; font-weight:700; }
-  td.pp .pr { font-size:12px; color:var(--sub); margin-top:4px; line-height:1.6; }
-  td.pp .pr span { display:block; } td.pp .pr .s { color:var(--sp); } td.pp .pr .w { color:var(--w3); }
-  td.ty { font-size:14px; color:#38423c; }
-  td.pk { text-align:left; padding:6px 18px; }
-  td.pk .it { display:flex; justify-content:space-between; gap:12px; line-height:1.75; font-size:14px; }
-  td.pk .it b { font-weight:600; min-width:84px; text-align:right; }
-  tbody tr.first td { border-top:2px solid var(--ink); }
-  tbody tr:first-child td { border-top:none; }
-  thead th.sh { color:var(--sp); } thead th.wh { color:var(--w3); }
-  tbody td.pk:nth-child(odd) b { } 
-  tbody tr td.pk.spc b { color:var(--sp); }
+  tbody.rk td.game { color:var(--rk); background:var(--rk-bg); }
+  tbody.rk td.k { color:var(--rk); font-weight:700; background:var(--rk-bg); }
+  tbody.rk tr:first-child td { border-top:2px solid var(--ink); }
+  tbody.rk tr.tot td.k { background:var(--rk-bg); }
+  .lead .r { color:var(--rk); font-weight:600; }
+  table.dz col.pp { width:10%; } table.dz col.ty { width:12%; } table.dz col.nmc { width:24%; } table.dz col.rtc { width:15%; }
+  table.dz td { border-bottom:1px solid var(--line); }
+  table.dz td.pp { border-right:1px solid var(--line); vertical-align:middle; }
+  table.dz td.pp .pv { font-size:20px; font-weight:700; }
+  table.dz td.pp .pr { font-size:12px; color:var(--sub); margin-top:4px; line-height:1.6; }
+  table.dz td.pp .pr span { display:block; } table.dz td.pp .pr .s { color:var(--sp); } table.dz td.pp .pr .w { color:var(--w3); }
+  table.dz td.ty { font-size:14px; color:#38423c; }
+  table.dz td.nm { text-align:left; padding:6px 10px 6px 28px; font-size:14px; line-height:1.75; }
+  table.dz td.rt { font-size:14px; line-height:1.75; padding:6px 0; }
+  table.dz td.rt.s .hi { color:var(--sp); font-weight:700; } table.dz td.rt.w .hi { color:var(--w3); font-weight:700; }
+  table.dz tr td.nm + td.rt + td.nm, table.dz tr td.na.s + td { border-left:1px solid var(--line); }
+  table.dz tbody tr.first td { border-top:2px solid var(--ink); }
+  table.dz tbody tr:first-child td { border-top:none; }
+  table.dz thead th.sh { color:var(--sp); } table.dz thead th.wh { color:var(--w3); }
+  /*lad*/ .flow { background:#fff; padding:14px 10px 6px; margin-top:10px; } table.lad td { vertical-align:middle; } table.lad td.pre { text-align:left; } .pth { margin:3px 0; white-space:nowrap; }
+  .ck { display:inline-block; padding:2px 7px; border-radius:4px; background:#f1f2ef; font-size:12.5px; } .ck i { font-style:normal; color:#999; font-size:11px; margin-left:4px; }
+  .ck.bpk { background:var(--w3); color:#fff; font-weight:600; } .ck.bpk i { color:#f3e6d3; } .pth b { color:#bbb; margin:0 4px; font-weight:400; } .pth em { font-style:normal; color:var(--w3); margin-left:6px; font-size:12px; } .dots { color:#bbb; margin-right:4px; }
 </style>
 </head>
 <body>
 <main><div class="wrap">
-  <h1>两款策略手游计费点对照</h1>
-  <div class="ver">更新于 2026-12-17 · 开服第 1~7 天 · 数据截至 2026-12-16(UTC+0)</div>
-  <p class="lead">版本 2026-12-17 · 两款同类策略手游新服开服第 1~7 天在售礼包按计费点对照。游戏 B 在 4.99 美元档有一个通行证，游戏 A 这一档没有对应礼包，这是两款付费结构差异最大的一处。</p>
+  <h1>sp、W3 与 ROK 各开服月每服创角与付费留存</h1>
+  <div class="ver">更新于 2026-12-17 · 数据截至 2026-12-16(UTC+0)</div>
+  <p class="lead">第 7 天仍登录的付费角色:<span class="r">ROK</span> 同期每服 1,399~2,202 个,<span class="s">sp</span> 7~10 月 1,198~1,522 个,<span class="w">W3</span> 465~778 个;sp 12 月降至 508 个,已低于 W3。</p>
   <table>
-    <colgroup><col class="pp"><col class="ty"><col class="nmc"><col class="nmc"></colgroup>
+    <colgroup><col class="g"><col class="m"><col class="n"><col class="v"><col class="v"><col class="v"><col class="c"><col class="r"><col class="r"><col class="r"><col class="r"></colgroup>
     <thead>
-      <tr class="col"><th>计费点</th><th>礼包类型</th><th class="sh">游戏 A 礼包</th><th class="wh sep">游戏 B 礼包</th></tr>
+      <tr class="grp"><th></th><th></th><th class="b" colspan="4"><span>每服平均 · 按开服月</span></th><th class="b sep" colspan="5"><span>买量 · 按创号月</span></th></tr>
+      <tr class="col"><th>游戏</th><th>开服月</th><th>服数</th><th>创角</th><th>头 7 天<br>付费角色</th><th class="k">第 7 天仍登录<br>的付费角色</th><th class="sep">月消耗<br>(万美元)</th><th>ROI7</th><th>ROI30</th><th>ROI90</th><th>ROI240</th></tr>
     </thead>
-    <tbody>
-      <tr class="first"><td class="pp" rowspan="6"><div class="pv">0.99</div></td><td class="ty">首充</td><td class="nm"><div>首充礼包</div></td><td class="nm"><div>雷蒙德首充</div></td></tr>
-      <tr><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="nm"><div>触发礼包军官招募</div></td></tr>
-      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td></tr>
-      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>大亨体力礼包</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div><div>特惠SE币礼包I</div></td><td class="nm"><div>钻石直购0.99档</div><div>购汇0.99档双倍</div></td></tr>
-      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供I</div></td><td class="na nm">—</td></tr>
-      <tr class="first"><td class="pp" rowspan="6"><div class="pv">1.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="nm"><div>触发礼包无人接解锁</div><div>触发礼包建筑破冰</div><div>触发礼包居民招募</div></td></tr>
-      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="nm"><div>第1建造队列</div></td></tr>
-      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td></tr>
-      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>良好幸运币礼包</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购1.99档</div></td></tr>
-      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供II</div></td><td class="na nm">—</td></tr>
-      <tr class="first"><td class="pp" rowspan="3"><div class="pv">2.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新人上道礼包</div></td><td class="nm"><div>卓越建筑工人</div></td></tr>
-      <tr><td class="ty">建造/行动队列</td><td class="nm"><div>第二行动队列礼包</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="na nm">—</td></tr>
-      <tr class="first"><td class="pp" rowspan="8"><div class="pv">4.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>超越传说礼包(6 款)</div><div>8级霸权崛起礼包</div><div>10级霸权崛起礼包</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div><div>雷达居民礼包</div><div>雷达补充礼包</div><div>超值建造礼包（鸢尾花）</div></td></tr>
-      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>夜莺bp-一档</div></td></tr>
-      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>月卡</div><div>加速周卡</div><div>装备周卡</div></td><td class="nm"><div>小月卡-半价</div></td></tr>
-      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP1专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
-      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div><div>每日特惠-伊莎贝尔</div><div>每日必买作战芯片</div><div>每日必买通用加速</div><div>每日军官成长</div></td></tr>
-      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>钢铁礼包</div><div>地盘扩张礼包</div><div>飞速成长礼包</div><div>英雄经验礼包</div><div>地下特训礼包</div><div>稀有幸运币礼包</div><div>庄园建设礼包</div><div>远洋猎手</div></td><td class="nm"><div>礼包商城快速发展</div><div>礼包商城居民招募</div></td></tr>
-      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="nm"><div>钻石直购4.99档</div><div>购汇4.99档双倍</div></td></tr>
-      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>英雄装备特惠</div><div>城建优惠礼包</div></td><td class="na nm">—</td></tr>
-      <tr class="first"><td class="pp" rowspan="9"><div class="pv">9.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>13级霸权崛起礼包</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div></td></tr>
-      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="nm"><div>第2建造队列</div><div>第1科研队列</div></td></tr>
-      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>新雷蒙德普通bp-单付费</div><div>雷蒙德</div></td></tr>
-      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>庄园建设特惠卡</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP2专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
-      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>地盘扩张礼包</div><div>钢铁礼包</div><div>飞速成长礼包</div><div>史诗幸运币礼包</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="nm"><div>钻石直购9.99档</div><div>购汇9.99档双倍</div></td></tr>
-      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>城建优惠礼包</div></td><td class="na nm">—</td></tr>
-      <tr><td class="ty">类型待确认</td><td class="nm"><div>枭雄崛起</div><div>绝密情报</div></td><td class="na nm">—</td></tr>
-      <tr class="first"><td class="pp" rowspan="2"><div class="pv">14.99</div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="nm"><div>周卡捆绑</div></td></tr>
-      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购14.99档</div></td></tr>
-      <tr class="first"><td class="pp" rowspan="5"><div class="pv">19.99</div></td><td class="ty">新手与成长礼包</td><td class="na nm">—</td><td class="nm"><div>伊莎贝尔的表彰</div></td></tr>
-      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>夜莺bp-二档</div></td></tr>
-      <tr><td class="ty">基金</td><td class="nm"><div>影子基金</div></td><td class="nm"><div>成长基金礼包</div></td></tr>
-      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP3专属礼包</div><div>VIP7专属礼包</div></td><td class="nm"><div>VIP专属礼包(2 款)</div></td></tr>
-      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购19.99档</div></td></tr>
-      <tr class="first"><td class="pp" rowspan="2"><div class="pv">29.99</div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="nm"><div>大月卡</div></td></tr>
-      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购29.99档</div></td></tr>
-      <tr class="first"><td class="pp" rowspan="1"><div class="pv">49.99</div></td><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP4专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
+    <tbody class="sp">
+      <tr><td class="game" rowspan="7">sp</td><td>7 月</td><td>16</td><td>50,288</td><td>2,165</td><td class="k">1,198</td><td class="sep">204.5</td><td>19.9%</td><td>48.9%</td><td>96.7%</td><td class="na">—</td></tr>
+      <tr><td>8 月</td><td>19</td><td>50,305</td><td>2,697</td><td class="k">1,522</td><td class="sep">428.6</td><td>14.4%</td><td>36.3%</td><td>79.7%</td><td class="na">—</td></tr>
+      <tr><td>9 月</td><td>18</td><td>50,259</td><td>2,567</td><td class="k">1,314</td><td class="sep">432.1</td><td>10.5%</td><td>27.1%</td><td>57.2%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>10 月</td><td>29</td><td>50,199</td><td>2,866</td><td class="k">1,404</td><td class="sep">818.2</td><td>8.2%</td><td>20.3%</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>11</td><td>42,723</td><td>1,707</td><td class="k">847</td><td class="sep">257.0</td><td>7.4%</td><td>18.5%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月<sup>*</sup></td><td>3</td><td>29,209</td><td>1,065</td><td class="k">508</td><td class="sep">87.7</td><td>7.1%<sup>†</sup></td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>96</td><td>48,734</td><td>2,471</td><td class="k">1,284</td><td class="sep">2,228.2</td><td>10.8%</td><td>27.8%</td><td>76.8%</td><td class="na">—</td></tr>
+    </tbody>
+    <tbody class="w3">
+      <tr><td class="game" rowspan="8">W3</td><td>6 月</td><td>9</td><td>64,667</td><td>1,094</td><td class="k">496</td><td class="sep">75.3</td><td>15.0%</td><td>35.3%</td><td>65.4%</td><td class="na">—</td></tr>
+      <tr><td>7 月</td><td>32</td><td>65,000</td><td>1,001</td><td class="k">465</td><td class="sep">347.0</td><td>11.9%</td><td>33.7%</td><td>72.4%</td><td class="na">—</td></tr>
+      <tr><td>8 月</td><td>51</td><td>64,423</td><td>1,035</td><td class="k">500</td><td class="sep">692.6</td><td>9.8%</td><td>30.1%</td><td>72.2%</td><td class="na">—</td></tr>
+      <tr><td>9 月</td><td>52</td><td>70,192</td><td>1,030</td><td class="k">471</td><td class="sep">869.1</td><td>7.6%</td><td>20.7%</td><td>51.6%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>10 月</td><td>48</td><td>72,369</td><td>1,285</td><td class="k">602</td><td class="sep">1,014.0</td><td>7.5%</td><td>20.9%</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>52</td><td>76,781</td><td>1,702</td><td class="k">778</td><td class="sep">1,637.1</td><td>7.2%</td><td>20.7%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月</td><td>16</td><td>81,312</td><td>1,409</td><td class="k">640</td><td class="sep">647.3</td><td>6.1%<sup>†</sup></td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>260</td><td>70,634</td><td>1,235</td><td class="k">573</td><td class="sep">5,282.4</td><td>8.1%</td><td>23.8%</td><td>65.9%</td><td class="na">—</td></tr>
+    </tbody>
+    <tbody class="rk">
+      <tr><td class="game" rowspan="8">ROK</td><td>6 月</td><td>19</td><td>82,341</td><td>3,563</td><td class="k">2,202</td><td class="sep">889.6</td><td>7.2%</td><td>18.5%</td><td>38.3%</td><td class="na">—</td></tr>
+      <tr><td>7 月</td><td>23</td><td>80,807</td><td>3,620</td><td class="k">2,126</td><td class="sep">991.1</td><td>7.2%</td><td>18.3%</td><td>37.3%</td><td class="na">—</td></tr>
+      <tr><td>8 月</td><td>22</td><td>77,084</td><td>3,416</td><td class="k">2,126</td><td class="sep">996.8</td><td>7.2%</td><td>20.0%</td><td>41.3%</td><td class="na">—</td></tr>
+      <tr><td>9 月</td><td>18</td><td>72,772</td><td>3,377</td><td class="k">2,173</td><td class="sep">814.5</td><td>7.0%</td><td>18.1%</td><td>35.3%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>10 月</td><td>22</td><td>71,289</td><td>2,915</td><td class="k">1,849</td><td class="sep">844.7</td><td>8.1%</td><td>20.3%</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>26</td><td>63,944</td><td>2,277</td><td class="k">1,399</td><td class="sep">819.1</td><td>6.5%</td><td>15.6%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月</td><td>6</td><td>76,028</td><td>2,504</td><td class="k">1,624</td><td class="sep">400.1</td><td>7.7%<sup>†</sup></td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>136</td><td>74,381</td><td>3,127</td><td class="k">1,937</td><td class="sep">5,755.8</td><td>7.2%</td><td>18.7%</td><td>38.5%</td><td class="na">—</td></tr>
     </tbody>
   </table>
-  <div class="foot">
-    
+  <h2>头 7 天付费角色的付费留存</h2>
+  <p class="sub">ROK 各天都最高,第 30 天 27.2%、第 90 天 12.3%;sp 第 7 天高于 W3,第 30 天起 W3 反超。</p>
+  <table class="ret">
+    <colgroup><col class="g"><col class="m"><col class="n"><col><col><col><col><col></colgroup>
+    <thead>
+      <tr class="grp"><th></th><th></th><th></th><th class="b" colspan="5"><span>开服第 N 天当天登录的比例</span></th></tr>
+      <tr class="col"><th>游戏</th><th>开服月</th><th>服数</th><th>第 7 天</th><th>第 14 天</th><th class="k">第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
+    </thead>
+    <tbody class="sp">
+      <tr><td class="game" rowspan="7">sp</td><td>7 月</td><td>16</td><td>55.3%</td><td>34.8%</td><td class="k">20.4%</td><td>11.5%</td><td>8.4%</td></tr>
+      <tr><td>8 月</td><td>19</td><td>56.4%</td><td>36.0%</td><td class="k">21.6%</td><td>13.2%</td><td>9.7%</td></tr>
+      <tr><td>9 月</td><td>18</td><td>51.2%</td><td>30.8%</td><td class="k">18.5%</td><td>10.9%</td><td>8.0%<sup>†</sup></td></tr>
+      <tr><td>10 月</td><td>29</td><td>49.0%</td><td>28.6%</td><td class="k">16.0%</td><td>9.0%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>11</td><td>49.6%</td><td>28.6%</td><td class="k">16.9%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月<sup>*</sup></td><td>3</td><td>47.7%</td><td>27.6%<sup>†</sup></td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>96</td><td>52.0%</td><td>31.5%</td><td class="k">18.5%</td><td>11.2%</td><td>8.8%</td></tr>
+    </tbody>
+    <tbody class="w3">
+      <tr><td class="game" rowspan="8">W3</td><td>6 月</td><td>9</td><td>45.3%</td><td>28.4%</td><td class="k">18.2%</td><td>11.2%</td><td>8.8%</td></tr>
+      <tr><td>7 月</td><td>32</td><td>46.5%</td><td>32.2%</td><td class="k">21.5%</td><td>13.8%</td><td>10.8%</td></tr>
+      <tr><td>8 月</td><td>51</td><td>48.3%</td><td>34.1%</td><td class="k">23.2%</td><td>14.9%</td><td>12.0%</td></tr>
+      <tr><td>9 月</td><td>52</td><td>45.7%</td><td>30.5%</td><td class="k">20.4%</td><td>13.3%</td><td>10.3%<sup>†</sup></td></tr>
+      <tr><td>10 月</td><td>48</td><td>46.9%</td><td>31.5%</td><td class="k">20.3%</td><td>11.2%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>52</td><td>45.7%</td><td>30.6%</td><td class="k">19.3%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月</td><td>16</td><td>45.4%</td><td>31.4%<sup>†</sup></td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>260</td><td>46.4%</td><td>31.5%</td><td class="k">20.7%</td><td>13.3%</td><td>11.0%</td></tr>
+    </tbody>
+    <tbody class="rk">
+      <tr><td class="game" rowspan="8">ROK</td><td>6 月</td><td>19</td><td>61.8%</td><td>43.1%</td><td class="k">27.9%</td><td>17.8%</td><td>13.1%</td></tr>
+      <tr><td>7 月</td><td>23</td><td>58.7%</td><td>40.4%</td><td class="k">25.9%</td><td>16.1%</td><td>11.7%</td></tr>
+      <tr><td>8 月</td><td>22</td><td>62.2%</td><td>42.8%</td><td class="k">27.2%</td><td>17.1%</td><td>12.4%</td></tr>
+      <tr><td>9 月</td><td>18</td><td>64.4%</td><td>44.2%</td><td class="k">27.9%</td><td>17.3%</td><td>12.3%<sup>†</sup></td></tr>
+      <tr><td>10 月</td><td>22</td><td>63.4%</td><td>43.8%</td><td class="k">27.8%</td><td>17.9%<sup>†</sup></td><td class="na">—</td></tr>
+      <tr><td>11 月</td><td>26</td><td>61.4%</td><td>42.5%</td><td class="k">27.0%<sup>†</sup></td><td class="na">—</td><td class="na">—</td></tr>
+      <tr><td>12 月</td><td>6</td><td>64.8%</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+      <tr class="tot"><td>合计</td><td>136</td><td>61.9%</td><td>42.7%</td><td class="k">27.2%</td><td>17.1%</td><td>12.3%</td></tr>
+    </tbody>
+  </table>
+  <h2>按头 7 天付费金额分档的付费留存</h2>
+  <p class="sub">只花 0.99 美元的付费角色,sp 占 41%、ROK 43%、W3 29%;同一档位第 30 天留存 ROK 最高,sp 与 W3 在 5 美元以上各档接近(如 5~20 美元档:ROK 33.5%、W3 24.2%、sp 23.2%)。</p>
+  <table class="ret">
+    <colgroup><col class="g"><col style="width:11%"><col style="width:9%"><col style="width:9%"><col><col><col><col><col></colgroup>
+    <thead>
+      <tr class="grp"><th></th><th></th><th class="b" colspan="2"><span>每服平均</span></th><th class="b" colspan="5"><span>开服第 N 天当天登录的比例</span></th></tr>
+      <tr class="col"><th>游戏</th><th>头 7 天<br>付费金额</th><th>付费角色</th><th>人数占比</th><th>第 7 天</th><th>第 14 天</th><th class="k">第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
+    </thead>
+    <tbody class="sp">
+      <tr><td class="game" rowspan="6">sp</td><td>0.99 美元</td><td>1,014</td><td>41.1%</td><td>42.0%</td><td>21.9%</td><td class="k">11.0%</td><td>6.0%</td><td>4.6%</td></tr>
+      <tr><td>1~4.99 美元</td><td>725</td><td>29.3%</td><td>52.1%</td><td>31.3%</td><td class="k">17.8%</td><td>10.1%</td><td>7.2%</td></tr>
+      <tr><td>5~20 美元</td><td>470</td><td>19.0%</td><td>58.5%</td><td>37.6%</td><td class="k">23.2%</td><td>14.5%</td><td>11.1%</td></tr>
+      <tr><td>20~50 美元</td><td>146</td><td>5.9%</td><td>73.3%</td><td>52.0%</td><td class="k">34.8%</td><td>22.9%</td><td>17.9%</td></tr>
+      <tr><td>50 美元以上</td><td>116</td><td>4.7%</td><td>85.1%</td><td>66.4%</td><td class="k">48.1%</td><td>33.5%</td><td>26.8%</td></tr>
+      <tr class="tot"><td>合计</td><td>2,471</td><td>100%</td><td>52.0%</td><td>31.5%</td><td class="k">18.5%</td><td>11.2%</td><td>8.8%</td></tr>
+    </tbody>
+    <tbody class="w3">
+      <tr><td class="game" rowspan="6">W3</td><td>0.99 美元</td><td>355</td><td>28.8%</td><td>23.0%</td><td>12.3%</td><td class="k">6.9%</td><td>4.0%</td><td>3.1%</td></tr>
+      <tr><td>1~4.99 美元</td><td>352</td><td>28.5%</td><td>48.8%</td><td>32.4%</td><td class="k">20.6%</td><td>13.0%</td><td>10.6%</td></tr>
+      <tr><td>5~20 美元</td><td>340</td><td>27.6%</td><td>54.2%</td><td>37.3%</td><td class="k">24.2%</td><td>15.4%</td><td>12.5%</td></tr>
+      <tr><td>20~50 美元</td><td>107</td><td>8.7%</td><td>66.6%</td><td>49.7%</td><td class="k">35.2%</td><td>24.0%</td><td>20.1%</td></tr>
+      <tr><td>50 美元以上</td><td>80</td><td>6.5%</td><td>79.4%</td><td>63.5%</td><td class="k">48.3%</td><td>34.4%</td><td>28.5%</td></tr>
+      <tr class="tot"><td>合计</td><td>1,235</td><td>100%</td><td>46.4%</td><td>31.5%</td><td class="k">20.7%</td><td>13.3%</td><td>11.0%</td></tr>
+    </tbody>
+    <tbody class="rk">
+      <tr><td class="game" rowspan="6">ROK</td><td>0.99 美元</td><td>1,341</td><td>42.9%</td><td>44.7%</td><td>25.9%</td><td class="k">13.5%</td><td>7.2%</td><td>4.7%</td></tr>
+      <tr><td>1~4.99 美元</td><td>589</td><td>18.8%</td><td>66.8%</td><td>44.5%</td><td class="k">26.8%</td><td>15.7%</td><td>10.6%</td></tr>
+      <tr><td>5~20 美元</td><td>649</td><td>20.8%</td><td>71.9%</td><td>51.6%</td><td class="k">33.5%</td><td>20.6%</td><td>14.7%</td></tr>
+      <tr><td>20~50 美元</td><td>259</td><td>8.3%</td><td>82.8%</td><td>64.5%</td><td class="k">46.1%</td><td>31.1%</td><td>23.3%</td></tr>
+      <tr><td>50 美元以上</td><td>289</td><td>9.3%</td><td>91.1%</td><td>77.6%</td><td class="k">61.6%</td><td>46.4%</td><td>37.5%</td></tr>
+      <tr class="tot"><td>合计</td><td>3,127</td><td>100%</td><td>61.9%</td><td>42.7%</td><td class="k">27.2%</td><td>17.1%</td><td>12.3%</td></tr>
+    </tbody>
+    <tbody class="w3"><!--bp-->
+      <tr><td class="game">W3</td><td>买过夜莺bp-一档<br>(4.99 美元)</td><td>468</td><td>37.9%</td><td>61.6%</td><td>43.5%</td><td class="k">29.5%</td><td>19.8%</td><td>16.2%</td></tr>
+    </tbody><!--/bp-->
+  </table>
+  <!--bpp-->
+  <h2>夜莺bp-一档买家:第几笔付费买通行证</h2>
+  <p class="sub">六成买家在前两笔付费内买通行证(第 1 笔 34%、第 2 笔 25%),之前多是首充或第1建造队列;越晚买的人买后越少流失、付费越多。</p>
+  <style>.fw{background:#fff;padding:16px 18px 10px;margin-top:10px}.fr{display:flex;align-items:center;margin:7px 0}.fl{width:96px;font-size:14px;font-weight:600}.fl small,.fx small{display:block;font-weight:400;font-size:11.5px;color:#6b6f6a}
+.ft{flex:1;margin:0 14px}.fb{display:flex;height:34px;gap:2px}.sg{display:flex;align-items:center;padding-left:7px;font-size:12px;white-space:nowrap;overflow:hidden;border-radius:0}
+.sg:first-child{border-radius:4px 0 0 4px}.sg:last-child{border-radius:0 4px 4px 0}.sg.bp{background:var(--w3);color:#fff;font-weight:600}.sg.o0{background:#cfd2cc}.sg.o1{background:#dfe1dc}.sg.or{background:#eceeea;color:#6b6f6a}.fx{width:270px;font-size:13px}.fx b{color:var(--w3)}</style><div class="fw">
+    <div class="fr"><div class="fl">第 1 笔<small>138,145 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:100.00%"><span class="sg bp" style="width:34.08%" title="夜莺bp-一档:47,083 人,占本行 34.1%">夜莺bp-一档 34%</span><span class="sg o0" style="width:39.91%" title="雷蒙德首充:55,132 人,占本行 39.9%">雷蒙德首充 40%</span><span class="sg o1" style="width:13.05%" title="第1建造队列:18,029 人,占本行 13.1%">第1建造队列 13%</span><span class="sg or" style="width:12.96%" title="其他礼包:17,901 人,占本行 13.0%">其他礼包 13%</span></div></div>
+      <div class="fx"><b>47,083</b> 人这一笔买通行证<small>占本行 34% · 占买家 34% · 买后不再付费 44%</small></div></div>
+    <div class="fr"><div class="fl">第 2 笔<small>91,062 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:65.92%"><span class="sg bp" style="width:38.52%" title="夜莺bp-一档:35,078 人,占本行 38.5%">夜莺bp-一档 39%</span><span class="sg o0" style="width:15.69%" title="第1建造队列:14,284 人,占本行 15.7%">第1建造队列 16%</span><span class="sg o1" style="width:9.68%" title="卓越建筑工人:8,813 人,占本行 9.7%"></span><span class="sg or" style="width:36.11%" title="其他礼包:32,887 人,占本行 36.1%">其他礼包 36%</span></div></div>
+      <div class="fx"><b>35,078</b> 人这一笔买通行证<small>占本行 39% · 占买家 25% · 买后不再付费 41%</small></div></div>
+    <div class="fr"><div class="fl">第 3 笔<small>55,984 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:40.53%"><span class="sg bp" style="width:40.00%" title="夜莺bp-一档:22,396 人,占本行 40.0%">40%</span><span class="sg o0" style="width:11.98%" title="第1建造队列:6,706 人,占本行 12.0%"></span><span class="sg o1" style="width:7.90%" title="卓越建筑工人:4,424 人,占本行 7.9%"></span><span class="sg or" style="width:40.12%" title="其他礼包:22,458 人,占本行 40.1%">其他礼包 40%</span></div></div>
+      <div class="fx"><b>22,396</b> 人这一笔买通行证<small>占本行 40% · 占买家 16% · 买后不再付费 37%</small></div></div>
+    <div class="fr"><div class="fl">第 4 笔<small>33,588 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:24.31%"><span class="sg bp" style="width:38.14%" title="夜莺bp-一档:12,810 人,占本行 38.1%">38%</span><span class="sg o0" style="width:9.63%" title="第1建造队列:3,236 人,占本行 9.6%"></span><span class="sg o1" style="width:7.76%" title="雷蒙德培养礼包:2,608 人,占本行 7.8%"></span><span class="sg or" style="width:44.46%" title="其他礼包:14,934 人,占本行 44.5%">其他礼包 44%</span></div></div>
+      <div class="fx"><b>12,810</b> 人这一笔买通行证<small>占本行 38% · 占买家 9% · 买后不再付费 32%</small></div></div>
+    <div class="fr"><div class="fl">第 5 笔<small>20,778 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:15.04%"><span class="sg bp" style="width:35.30%" title="夜莺bp-一档:7,334 人,占本行 35.3%">35%</span><span class="sg o0" style="width:8.11%" title="雷蒙德培养礼包:1,686 人,占本行 8.1%"></span><span class="sg o1" style="width:8.04%" title="第1建造队列:1,670 人,占本行 8.0%"></span><span class="sg or" style="width:48.55%" title="其他礼包:10,088 人,占本行 48.6%"></span></div></div>
+      <div class="fx"><b>7,334</b> 人这一笔买通行证<small>占本行 35% · 占买家 5% · 买后不再付费 28%</small></div></div>
+    <div class="fr"><div class="fl">第 6 笔及以后<small>13,444 人未买</small></div>
+      <div class="ft"><div class="fb" style="width:9.73%"><span class="sg bp" style="width:100.00%" title="夜莺bp-一档:13,444 人,占本行 100.0%">100%</span></div></div>
+      <div class="fx"><b>13,444</b> 人这一笔买通行证<small>占本行 100% · 占买家 10% · 买后不再付费 17%</small></div></div>
   </div>
-</div><p class="lead" style="margin-top:20px">更新记录:2026-12-17 第一版。</p></main>
+  <p class="sub">读法:从第 1 笔往下,每一行是"到这一笔还没买通行证的买家",条越短人越少;<b style="color:var(--w3)">棕色段</b>是这一笔就买了通行证的人,灰色段是这一笔买了别的礼包、留到下一行的人。</p>
+  <details class="fold" style="text-align:center"><summary style="display:block;text-align:center"><p class="sub" style="margin-top:14px;text-align:center">按第几笔分组的明细表 <span class="foldtip">(点击展开)</span></p></summary>
+  <table class="ret lad">
+    <colgroup><col style="width:9%"><col style="width:8%"><col style="width:34%"><col style="width:10%"><col style="width:8%"><col style="width:20%"><col style="width:11%"></colgroup>
+    <thead>
+      <tr class="grp"><th></th><th></th><th class="b"><span>买前</span></th><th></th><th class="b" colspan="2"><span>买后</span></th><th></th></tr>
+      <tr class="col"><th>第几笔<br>买通行证</th><th>人数<br>占买家</th><th>最常见的 2 条路径(占本行)</th><th>通行证</th><th>不再付费</th><th>第一笔最常见(占本行)</th><th>人均付费<br>(美元)</th></tr>
+    </thead>
+    <tbody class="w3">
+      <tr><td>第 1 笔</td><td>47,083<br><small>34.1%</small></td><td class="pre"><span class="na">—(第一笔付费即通行证)</span></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>43.7%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><em>22%</em></div></td><td>102<br><small>中位 1.99</small></td></tr>
+      <tr><td>第 2 笔</td><td>35,078<br><small>25.4%</small></td><td class="pre"><div class="pth"><span class="ck">雷蒙德首充<i>0.99</i></span><b>→</b><em>56%</em></div><div class="pth"><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>30%</em></div></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>40.9%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><em>18%</em></div></td><td>113<br><small>中位 1.99</small></td></tr>
+      <tr><td>第 3 笔</td><td>22,396<br><small>16.2%</small></td><td class="pre"><div class="pth"><span class="ck">雷蒙德首充<i>0.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>31%</em></div><div class="pth"><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><span class="ck">雷蒙德首充<i>0.99</i></span><b>→</b><em>8%</em></div></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>37.1%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><em>13%</em></div></td><td>149<br><small>中位 4.99</small></td></tr>
+      <tr><td>第 4 笔</td><td>12,810<br><small>9.3%</small></td><td class="pre"><div class="pth"><span class="dots">…</span><span class="ck">卓越建筑工人<i>2.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>10%</em></div><div class="pth"><span class="dots">…</span><span class="ck">雷蒙德首充<i>0.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>6%</em></div></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>31.6%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">伊莎贝尔的表彰<i>4.99</i></span><em>11%</em></div></td><td>193<br><small>中位 9.98</small></td></tr>
+      <tr><td>第 5 笔</td><td>7,334<br><small>5.3%</small></td><td class="pre"><div class="pth"><span class="dots">…</span><span class="ck">卓越建筑工人<i>2.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>4%</em></div><div class="pth"><span class="dots">…</span><span class="ck">雷蒙德培养礼包<i>4.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>3%</em></div></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>27.6%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">伊莎贝尔的表彰<i>4.99</i></span><em>14%</em></div></td><td>277<br><small>中位 14.98</small></td></tr>
+      <tr><td>第 6 笔及以后</td><td>13,444<br><small>9.7%</small></td><td class="pre"><div class="pth"><span class="dots">…</span><span class="ck">托马斯的档案礼包<i>4.99</i></span><b>→</b><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><em>3%</em></div><div class="pth"><span class="dots">…</span><span class="ck">第1建造队列<i>1.99</i></span><b>→</b><span class="ck">第2建造队列<i>9.99</i></span><b>→</b><em>3%</em></div></td><td><span class="ck bpk">夜莺bp-一档<i>4.99</i></span></td><td>16.9%</td><td class="pre"><div class="pth"><b>→</b><span class="ck">伊莎贝尔的表彰<i>4.99</i></span><em>26%</em></div></td><td>649<br><small>中位 41.93</small></td></tr>
+    </tbody>
+  </table>
+  </details>
+  <p class="sub">范围:W3 2026-06-01~12-10 开的服,买过夜莺bp-一档的全部角色(138,145 人),付费截至 12-16;第 4 笔及以后只显示紧挨通行证前 2 笔。开服较晚的服买后观察天数短,不再付费比例偏高。付费按商品标价,小字为标价(美元)。</p>
+  <!--/bpp-->
+  <!--dz-->
+  <details class="fold">
+  <summary>
+  <h2>开服第 1~7 天 sp 与 W3 计费点对照 <span class="foldtip">(点击展开)</span></h2>
+  <p class="sub">W3 在 1.99 美元(第1建造队列 42.8%)和 4.99 美元(夜莺bp-一档 37.9%)各有一个多数付费角色会买的礼包;sp 这两档没有,低价主力在 2.99 美元的新人上道礼包(46.0%)。</p>
+  </summary>
+  <table class="dz">
+    <colgroup><col class="pp"><col class="ty"><col class="nmc"><col class="rtc"><col class="nmc"><col class="rtc"></colgroup>
+    <thead>
+      <tr class="col"><th>计费点<br><span style="font-weight:400;color:var(--sub);font-size:12px">买过该档比例</span></th><th>礼包类型</th><th class="sh">sp 礼包</th><th class="sh">买过比例</th><th class="wh sep">W3 礼包</th><th class="wh">买过比例</th></tr>
+    </thead>
+    <tbody>
+      <tr class="first"><td class="pp" rowspan="6"><div class="pv">0.99</div><div class="pr"><span class="s">sp 72.2%</span><span class="w">W3 67.0%</span></div></td><td class="ty">首充</td><td class="nm"><div>首充礼包</div></td><td class="rt s"><div class="hi">66.5%</div></td><td class="nm"><div>雷蒙德首充</div></td><td class="rt w"><div class="hi">63.6%</div></td></tr>
+      <tr><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="rt s"><div>1.7%</div></td><td class="nm"><div>触发礼包军官招募</div></td><td class="rt w"><div>8.3%</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="rt s"><div>4.1%</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td><td class="rt w"><div>1.6%</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>大亨体力礼包</div></td><td class="rt s"><div>1.0%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div><div>特惠SE币礼包I</div></td><td class="rt s"><div>2.3%</div><div>0.5%</div></td><td class="nm"><div>钻石直购0.99档</div><div>购汇0.99档双倍</div></td><td class="rt w"><div>1.3%</div><div>1.0%</div></td></tr>
+      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供I</div></td><td class="rt s"><div>2.2%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr class="first"><td class="pp" rowspan="6"><div class="pv">1.99</div><div class="pr"><span class="s">sp 4.0%</span><span class="w">W3 45.2%</span></div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="rt s"><div>0.9%</div></td><td class="nm"><div>触发礼包无人接解锁</div><div>触发礼包建筑破冰</div><div>触发礼包居民招募</div></td><td class="rt w"><div>2.7%</div><div>2.0%</div><div>1.5%</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>第1建造队列</div></td><td class="rt w"><div class="hi">42.8%</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="rt s"><div>0.9%</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td><td class="rt w"><div>0.5%</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>良好幸运币礼包</div></td><td class="rt s"><div>1.8%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>钻石直购1.99档</div></td><td class="rt w"><div>0.8%</div></td></tr>
+      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供II</div></td><td class="rt s"><div>0.7%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr class="first"><td class="pp" rowspan="3"><div class="pv">2.99</div><div class="pr"><span class="s">sp 48.1%</span><span class="w">W3 11.1%</span></div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新人上道礼包</div></td><td class="rt s"><div class="hi">46.0%</div></td><td class="nm"><div>卓越建筑工人</div></td><td class="rt w"><div class="hi">10.6%</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="nm"><div>第二行动队列礼包</div></td><td class="rt s"><div class="hi">11.1%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="rt s"><div>1.1%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr class="first"><td class="pp" rowspan="8"><div class="pv">4.99</div><div class="pr"><span class="s">sp 28.4%</span><span class="w">W3 48.1%</span></div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>超越传说礼包(6 款)</div><div>8级霸权崛起礼包</div><div>10级霸权崛起礼包</div></td><td class="rt s"><div>1.0%~3.0%</div><div>2.9%</div><div>2.3%</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div><div>雷达居民礼包</div><div>雷达补充礼包</div><div>超值建造礼包（鸢尾花）</div></td><td class="rt w"><div>6.4%</div><div>5.7%</div><div>4.9%</div><div>2.9%</div><div>0.8%</div><div>0.8%</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>夜莺bp-一档</div></td><td class="rt w"><div class="hi">37.9%</div></td></tr>
+      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>月卡</div><div>加速周卡</div><div>装备周卡</div></td><td class="rt s"><div>7.8%</div><div>1.6%</div><div>0.7%</div></td><td class="nm"><div>小月卡-半价</div></td><td class="rt w"><div class="hi">12.5%</div></td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP1专属礼包</div></td><td class="rt s"><div>6.6%</div></td><td class="nm"><div>VIP专属礼包</div></td><td class="rt w"><div>7.1%</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="rt s"><div class="hi">13.0%</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div><div>每日特惠-伊莎贝尔</div><div>每日必买作战芯片</div><div>每日必买通用加速</div><div>每日军官成长</div></td><td class="rt w"><div>2.9%</div><div>2.3%</div><div>1.6%</div><div>1.3%</div><div>0.8%</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>钢铁礼包</div><div>地盘扩张礼包</div><div>飞速成长礼包</div><div>英雄经验礼包</div><div>地下特训礼包</div><div>稀有幸运币礼包</div><div>庄园建设礼包</div><div>远洋猎手</div></td><td class="rt s"><div>4.8%</div><div>3.1%</div><div>2.5%</div><div>2.5%</div><div>1.1%</div><div>1.0%</div><div>0.9%</div><div>0.6%</div><div>0.6%</div></td><td class="nm"><div>礼包商城快速发展</div><div>礼包商城居民招募</div></td><td class="rt w"><div>0.8%</div><div>0.7%</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="rt s"><div>0.9%</div></td><td class="nm"><div>钻石直购4.99档</div><div>购汇4.99档双倍</div></td><td class="rt w"><div>2.2%</div><div>0.7%</div></td></tr>
+      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>英雄装备特惠</div><div>城建优惠礼包</div></td><td class="rt s"><div>2.3%</div><div>2.0%</div><div>0.7%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr class="first"><td class="pp" rowspan="9"><div class="pv">9.99</div><div class="pr"><span class="s">sp 9.2%</span><span class="w">W3 14.5%</span></div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>13级霸权崛起礼包</div></td><td class="rt s"><div>1.4%</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div></td><td class="rt w"><div>2.2%</div><div>1.3%</div><div>0.7%</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>第2建造队列</div><div>第1科研队列</div></td><td class="rt w"><div>6.0%</div><div>2.3%</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>新雷蒙德普通bp-单付费</div><div>雷蒙德</div></td><td class="rt w"><div>5.7%</div><div>3.3%</div></td></tr>
+      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>庄园建设特惠卡</div></td><td class="rt s"><div>1.2%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP2专属礼包</div></td><td class="rt s"><div>4.1%</div></td><td class="nm"><div>VIP专属礼包</div></td><td class="rt w"><div>2.2%</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>地盘扩张礼包</div><div>钢铁礼包</div><div>飞速成长礼包</div><div>史诗幸运币礼包</div></td><td class="rt s"><div>1.3%</div><div>0.8%</div><div>0.7%</div><div>0.6%</div><div>0.5%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="rt s"><div>0.7%</div></td><td class="nm"><div>钻石直购9.99档</div><div>购汇9.99档双倍</div></td><td class="rt w"><div>1.5%</div><div>0.7%</div></td></tr>
+      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>城建优惠礼包</div></td><td class="rt s"><div>0.9%</div><div>0.8%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr><td class="ty">类型待确认</td><td class="nm"><div>枭雄崛起</div><div>绝密情报</div></td><td class="rt s"><div>2.5%</div><div>2.2%</div></td><td class="na nm">—</td><td class="na w"></td></tr>
+      <tr class="first"><td class="pp" rowspan="2"><div class="pv">14.99</div><div class="pr"><span class="s">sp —</span><span class="w">W3 1.6%</span></div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>周卡捆绑</div></td><td class="rt w"><div>0.8%</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>钻石直购14.99档</div></td><td class="rt w"><div>0.8%</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="5"><div class="pv">19.99</div><div class="pr"><span class="s">sp 4.9%</span><span class="w">W3 6.8%</span></div></td><td class="ty">新手与成长礼包</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>伊莎贝尔的表彰</div></td><td class="rt w"><div>1.1%</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>夜莺bp-二档</div></td><td class="rt w"><div>2.4%</div></td></tr>
+      <tr><td class="ty">基金</td><td class="nm"><div>影子基金</div></td><td class="rt s"><div>2.1%</div></td><td class="nm"><div>成长基金礼包</div></td><td class="rt w"><div>1.6%</div></td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP3专属礼包</div><div>VIP7专属礼包</div></td><td class="rt s"><div>2.5%</div><div>0.8%</div></td><td class="nm"><div>VIP专属礼包(2 款)</div></td><td class="rt w"><div>1.5%~2.1%</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>钻石直购19.99档</div></td><td class="rt w"><div>1.0%</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="2"><div class="pv">29.99</div><div class="pr"><span class="s">sp —</span><span class="w">W3 2.0%</span></div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>大月卡</div></td><td class="rt w"><div>1.3%</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="na s"></td><td class="nm"><div>钻石直购29.99档</div></td><td class="rt w"><div>0.6%</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="1"><div class="pv">49.99</div><div class="pr"><span class="s">sp 1.4%</span><span class="w">W3 1.7%</span></div></td><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP4专属礼包</div></td><td class="rt s"><div>1.0%</div></td><td class="nm"><div>VIP专属礼包</div></td><td class="rt w"><div>0.5%</div></td></tr>
+    </tbody>
+  </table>
+  </details>
+  <!--/dz-->
+  <div class="foot">
+    <details>
+      <summary>说明</summary>
+      <p>范围:正式服中截至 12-16 开服满 7 天的服。sp 为 3~98 服(1、2 服在 2026-07-14 数据重置,不计入);W3 为 2026-06-08 重新上线后开的服,共 260 个。;ROK(万国觉醒)为同期 2026-06-01 ~ 12-10 开的国际服王国,共 136 个(含越南发行订单)<br>
+      创角:截至 12-16 在该服创建的角色数,包含小号。W3 每服创角有上限:6~8 月多为 6.5 万,9 月起 8 万,11 月起部分服 10 万。<br>
+      头 7 天付费角色:开服第 1~7 天有有效订单的角色(开服当天算第 1 天),包含累计充值超过 500 美元的角色,已剔除退款。<br>
+      第 7 天仍登录:上述角色在开服第 7 天当天上线(sp 按在线时长,W3、ROK 按登录记录)。<br>
+      月消耗:当月创号日的广告消耗,全部平台;12 月为 12-1~12-15。<br>
+      ROI_N:该月创号的账号在创号后 N 天内的广告来源税后实收 ÷ 当月广告消耗,全部平台,按创号月统计(新账号进入当时最新的服,与开服月大体对应,并非逐服计算);创号截至 12-15。<br>
+      †只含已满 N 天的创号日:9 月 ROI90、11 月 ROI30 约为上半月,12 月 ROI7 为 12-1~12-9。ROI240:最早一批创号到 2027-02 以后才满 240 天,暂无数据。<br>
+      付费留存:头 7 天付费角色中,开服第 N 天当天登录的人数 ÷ 头 7 天付费角色数(各服相加后相除);只用开服已满 N 天的服,†表示该月只有部分服已满 N 天。<br>
+      合计:全部月份合在一起计算,各服人数相加后相除;月消耗为各月相加;ROI 与付费留存只用已满 N 天的创号日或服。<br>
+      分档:按角色在开服第 1~7 天所购商品的美元标价合计分档(如 0.99 美元商品计 0.99,不受各地税和汇率影响);5 档为 0.99 / 1~4.99 / 5~20 / 20~50 / 50 美元以上,上限含 19.99、49.99 美元计费点;全部月份合计,只用开服已满 N 天的服。<br>
+      *sp 12 月只有 96~98 服,样本少;98 服在 12-14 以后仍在导入新角色。<br>
+      计费点对照:开服第 1~7 天有效订单,按商品美元标价归入计费点;买过比例 = 买过该礼包的角色 ÷ 头 7 天付费角色,比例不能相加;只列买过比例不低于 0.5% 的礼包,同名多款合并写范围;礼包类型按礼包名与后台分类归入,sp 的"枭雄崛起""绝密情报"内容未确认,"特惠卡"归入月卡与周卡待确认。<br>
+      更新记录:2026-12-17 首版;同日删去"仍登录占付费比例",加入 ROI、月消耗、W3 对照,调整版式;加入付费留存表;两张表加合计行;加入按付费金额分档的付费留存表;分档改为按商品标价、拆为 6 档;三张表加入 ROK 同期数据;加入计费点对照表;分档改为 5 档(0.99 / 1~4.99 / 5~20 / 20~50 / 50 以上)。</p>
+    </details>
+  </div>
+</div></main>
 
 </body>
 </html>
