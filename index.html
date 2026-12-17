@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两款策略手游计费点对照</title>
+<style>
+  :root { --bg:#f3f4f1; --ink:#1b231f; --sub:#6f7973; --faint:#c3c8c4; --line:#e6e8e4; --sp:#2b7a66; --sp-bg:#eaf3ef; --w3:#b07a2a; --w3-bg:#f8f1e6; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+  main { min-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:36px 32px; }
+  .wrap { width:100%; max-width:1180px; }
+  h1 { font-size:26px; font-weight:600; margin:0; text-align:center; }
+  .ver { font-size:12px; color:var(--sub); margin:6px 0 18px; text-align:center; }
+  .lead { font-size:16px; margin:0 0 22px; text-align:center; color:#38423c; }
+  .lead .s { color:var(--sp); font-weight:600; }
+  .lead .w { color:var(--w3); font-weight:600; }
+
+  table { width:100%; table-layout:fixed; border-collapse:collapse; background:#fff; font-size:15px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:center; padding:0 6px; }
+  col.g { width:6%; } col.m { width:7%; } col.n { width:6%; } col.v { width:10.5%; } col.c { width:10%; } col.r { width:8.5%; }
+
+  thead tr.grp th { height:46px; vertical-align:bottom; padding:0 14px 8px; font-size:12px; font-weight:600; color:var(--sub); letter-spacing:1px; }
+  thead tr.grp th.b span { display:block; border-bottom:1px solid var(--ink); padding-bottom:6px; }
+  thead tr.col th { height:52px; font-size:13px; font-weight:600; line-height:1.35; border-bottom:2px solid var(--ink); }
+  .sep { border-left:1px solid var(--line); }
+
+  tbody td { height:40px; border-bottom:1px solid var(--line); }
+  tbody tr:hover td:not(.game) { background:#fafbf9; }
+  td.game { font-size:18px; font-weight:700; letter-spacing:1px; border-bottom:none; }
+  tbody.sp td.game { color:var(--sp); background:var(--sp-bg); }
+  tbody.w3 td.game { color:var(--w3); background:var(--w3-bg); }
+  tbody.sp td.k { color:var(--sp); font-weight:700; background:var(--sp-bg); }
+  tbody.w3 td.k { color:var(--w3); font-weight:700; background:var(--w3-bg); }
+  thead th.k { background:#f4f6f4; }
+  tbody.w3 tr:first-child td { border-top:2px solid var(--ink); }
+  tbody tr:last-child td { border-bottom:none; }
+  .na { color:var(--faint); font-size:13px; }
+  sup { font-size:10px; color:var(--sub); margin-left:1px; }
+
+  .foot { margin-top:14px; font-size:12px; color:var(--sub); text-align:center; }
+  details { display:inline-block; text-align:left; max-width:1180px; }
+  summary { cursor:pointer; text-align:center; }
+  details p { margin:10px 0 0; line-height:1.9; }
+  h2 { font-size:20px; font-weight:600; margin:44px 0 4px; text-align:center; }
+  .sub { font-size:14px; color:#38423c; margin:0 0 16px; text-align:center; }
+  table.ret col.g { width:9%; } table.ret col.m { width:11%; } table.ret col.n { width:10%; }
+  tbody tr.tot td { font-weight:700; border-top:1px solid var(--ink); background:#fbfbf9; }
+  tbody tr.tot td.k { background:inherit; }
+  tbody.sp tr.tot td.k { background:var(--sp-bg); } tbody.w3 tr.tot td.k { background:var(--w3-bg); }
+
+  col.pp { width:10%; } col.ty { width:12%; } col.nmc { width:24%; } col.rtc { width:15%; }
+  td.nm { text-align:left; padding:6px 10px 6px 28px; font-size:14px; line-height:1.75; }
+  td.rt { font-size:14px; line-height:1.75; padding:6px 0; }
+  td.rt.s .hi { color:var(--sp); font-weight:700; } td.rt.w .hi { color:var(--w3); font-weight:700; }
+  td.nm:nth-child(n) { } tr td.nm + td.rt + td.nm, tr td.na.s + td { border-left:1px solid var(--line); }
+  td.pp { border-right:1px solid var(--line); vertical-align:middle; }
+  td.pp .pv { font-size:20px; font-weight:700; }
+  td.pp .pr { font-size:12px; color:var(--sub); margin-top:4px; line-height:1.6; }
+  td.pp .pr span { display:block; } td.pp .pr .s { color:var(--sp); } td.pp .pr .w { color:var(--w3); }
+  td.ty { font-size:14px; color:#38423c; }
+  td.pk { text-align:left; padding:6px 18px; }
+  td.pk .it { display:flex; justify-content:space-between; gap:12px; line-height:1.75; font-size:14px; }
+  td.pk .it b { font-weight:600; min-width:84px; text-align:right; }
+  tbody tr.first td { border-top:2px solid var(--ink); }
+  tbody tr:first-child td { border-top:none; }
+  thead th.sh { color:var(--sp); } thead th.wh { color:var(--w3); }
+  tbody td.pk:nth-child(odd) b { } 
+  tbody tr td.pk.spc b { color:var(--sp); }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+  <h1>两款策略手游计费点对照</h1>
+  <div class="ver">更新于 2026-12-17 · 开服第 1~7 天 · 数据截至 2026-12-16(UTC+0)</div>
+  <p class="lead">版本 2026-12-17 · 两款同类策略手游新服开服第 1~7 天在售礼包按计费点对照。游戏 B 在 4.99 美元档有一个通行证，游戏 A 这一档没有对应礼包，这是两款付费结构差异最大的一处。</p>
+  <table>
+    <colgroup><col class="pp"><col class="ty"><col class="nmc"><col class="nmc"></colgroup>
+    <thead>
+      <tr class="col"><th>计费点</th><th>礼包类型</th><th class="sh">游戏 A 礼包</th><th class="wh sep">游戏 B 礼包</th></tr>
+    </thead>
+    <tbody>
+      <tr class="first"><td class="pp" rowspan="6"><div class="pv">0.99</div></td><td class="ty">首充</td><td class="nm"><div>首充礼包</div></td><td class="nm"><div>雷蒙德首充</div></td></tr>
+      <tr><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="nm"><div>触发礼包军官招募</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>大亨体力礼包</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div><div>特惠SE币礼包I</div></td><td class="nm"><div>钻石直购0.99档</div><div>购汇0.99档双倍</div></td></tr>
+      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供I</div></td><td class="na nm">—</td></tr>
+      <tr class="first"><td class="pp" rowspan="6"><div class="pv">1.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新晋大亨礼包</div></td><td class="nm"><div>触发礼包无人接解锁</div><div>触发礼包建筑破冰</div><div>触发礼包居民招募</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="nm"><div>第1建造队列</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>良好幸运币礼包</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购1.99档</div></td></tr>
+      <tr><td class="ty">活动礼包</td><td class="nm"><div>大佬渔猎特供II</div></td><td class="na nm">—</td></tr>
+      <tr class="first"><td class="pp" rowspan="3"><div class="pv">2.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>新人上道礼包</div></td><td class="nm"><div>卓越建筑工人</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="nm"><div>第二行动队列礼包</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="na nm">—</td></tr>
+      <tr class="first"><td class="pp" rowspan="8"><div class="pv">4.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>超越传说礼包(6 款)</div><div>8级霸权崛起礼包</div><div>10级霸权崛起礼包</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div><div>雷达居民礼包</div><div>雷达补充礼包</div><div>超值建造礼包（鸢尾花）</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>夜莺bp-一档</div></td></tr>
+      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>月卡</div><div>加速周卡</div><div>装备周卡</div></td><td class="nm"><div>小月卡-半价</div></td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP1专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
+      <tr><td class="ty">每日特惠</td><td class="nm"><div>每日特惠</div></td><td class="nm"><div>每日特惠礼包-雷蒙德</div><div>每日特惠-伊莎贝尔</div><div>每日必买作战芯片</div><div>每日必买通用加速</div><div>每日军官成长</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>钢铁礼包</div><div>地盘扩张礼包</div><div>飞速成长礼包</div><div>英雄经验礼包</div><div>地下特训礼包</div><div>稀有幸运币礼包</div><div>庄园建设礼包</div><div>远洋猎手</div></td><td class="nm"><div>礼包商城快速发展</div><div>礼包商城居民招募</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="nm"><div>钻石直购4.99档</div><div>购汇4.99档双倍</div></td></tr>
+      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>英雄装备特惠</div><div>城建优惠礼包</div></td><td class="na nm">—</td></tr>
+      <tr class="first"><td class="pp" rowspan="9"><div class="pv">9.99</div></td><td class="ty">新手与成长礼包</td><td class="nm"><div>13级霸权崛起礼包</div></td><td class="nm"><div>伊莎贝尔的表彰</div><div>雷蒙德培养礼包</div><div>托马斯的档案礼包</div></td></tr>
+      <tr><td class="ty">建造/行动队列</td><td class="na nm">—</td><td class="nm"><div>第2建造队列</div><div>第1科研队列</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>新雷蒙德普通bp-单付费</div><div>雷蒙德</div></td></tr>
+      <tr><td class="ty">月卡与周卡</td><td class="nm"><div>庄园建设特惠卡</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP2专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
+      <tr><td class="ty">商城常驻礼包</td><td class="nm"><div>教母的庇佑</div><div>地盘扩张礼包</div><div>钢铁礼包</div><div>飞速成长礼包</div><div>史诗幸运币礼包</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">货币直购</td><td class="nm"><div>黄金直购</div></td><td class="nm"><div>钻石直购9.99档</div><div>购汇9.99档双倍</div></td></tr>
+      <tr><td class="ty">其他触发礼包</td><td class="nm"><div>专属装备强化特惠</div><div>城建优惠礼包</div></td><td class="na nm">—</td></tr>
+      <tr><td class="ty">类型待确认</td><td class="nm"><div>枭雄崛起</div><div>绝密情报</div></td><td class="na nm">—</td></tr>
+      <tr class="first"><td class="pp" rowspan="2"><div class="pv">14.99</div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="nm"><div>周卡捆绑</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购14.99档</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="5"><div class="pv">19.99</div></td><td class="ty">新手与成长礼包</td><td class="na nm">—</td><td class="nm"><div>伊莎贝尔的表彰</div></td></tr>
+      <tr><td class="ty">通行证</td><td class="na nm">—</td><td class="nm"><div>夜莺bp-二档</div></td></tr>
+      <tr><td class="ty">基金</td><td class="nm"><div>影子基金</div></td><td class="nm"><div>成长基金礼包</div></td></tr>
+      <tr><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP3专属礼包</div><div>VIP7专属礼包</div></td><td class="nm"><div>VIP专属礼包(2 款)</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购19.99档</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="2"><div class="pv">29.99</div></td><td class="ty">月卡与周卡</td><td class="na nm">—</td><td class="nm"><div>大月卡</div></td></tr>
+      <tr><td class="ty">货币直购</td><td class="na nm">—</td><td class="nm"><div>钻石直购29.99档</div></td></tr>
+      <tr class="first"><td class="pp" rowspan="1"><div class="pv">49.99</div></td><td class="ty">VIP 专属礼包</td><td class="nm"><div>VIP4专属礼包</div></td><td class="nm"><div>VIP专属礼包</div></td></tr>
+    </tbody>
+  </table>
+  <div class="foot">
+    
+  </div>
+</div><p class="lead" style="margin-top:20px">更新记录:2026-12-17 第一版。</p></main>
+
+</body>
+</html>
